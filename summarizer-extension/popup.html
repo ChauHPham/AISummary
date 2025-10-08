@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Summarizer</title>
+    <style>
+      body { width: 340px; font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; padding: 12px; }
+      button { padding: 8px 10px; border-radius: 8px; border: 1px solid #ddd; cursor: pointer; }
+      pre { white-space: pre-wrap; max-height: 340px; overflow: auto; background: #fafafa; padding: 8px; border-radius: 8px; }
+      .row { display:flex; gap:8px; align-items:center; margin-bottom:10px; }
+      input, select { flex:1; padding:6px 8px; border:1px solid #ddd; border-radius:8px; }
+      small { color:#666; }
+    </style>
+  </head>
+  <body>
+    <h3>AI Summarizer</h3>
+    <div class="row">
+      <label for="backend">Backend:</label>
+      <input id="backend" value="http://localhost:5001" />
+    </div>
+    
+    <div class="row">
+      <label for="aiProvider">AI Provider:</label>
+      <select id="aiProvider">
+        <option value="local">🏠 Local (Ollama)</option>
+        <option value="huggingface">🤗 Hugging Face (Free)</option>
+      </select>
+    </div>
+    
+    <div class="row">
+      <label for="style">Summary Style:</label>
+      <select id="style">
+        <option value="simple">📝 Simple Summary</option>
+        <option value="detailed">📋 Detailed Notes</option>
+        <option value="bullet">🔸 Bullet Points</option>
+        <option value="outline">📑 Outline Format</option>
+      </select>
+    </div>
+    
+    <button id="summarize">Summarize Current Page</button>
+    <button id="export" style="display:none; margin-left: 8px;">💾 Export as TXT</button>
+    <button id="save" style="display:none; margin-left: 8px;">📁 Save to Folder</button>
+    <button id="generateQuiz" style="display:none; margin-left: 8px;">🧠 Generate Quiz</button>
+    
+    <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee;">
+      <label for="pdfFile" style="display: block; margin-bottom: 8px; font-weight: bold;">📄 Or Upload PDF:</label>
+      <input type="file" id="pdfFile" accept=".pdf" style="width: 100%; margin-bottom: 8px;" />
+      <button id="summarizePdf" style="width: 100%;">📄 Summarize PDF</button>
+    </div>
+    
+    <button id="viewSaved" style="margin-top: 12px; width: 100%;">📂 View Saved Summaries</button>
+    
+    <p><small id="providerTip">Tip: Local Ollama for privacy and speed. Requires Ollama running locally.</small></p>
+    <pre id="output"></pre>
+    <script src="popup.js"></script>
+  </body>
+</html>

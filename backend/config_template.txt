@@ -1,0 +1,29 @@
+# AI Summarizer Backend Configuration Template
+# Copy this content to a new file called .env in the backend directory
+
+# Server Configuration
+PORT=5001
+
+# AI Model Configuration
+SUMMARIZER_MODE=local
+OLLAMA_MODEL=phi3:mini
+
+# Hugging Face API Configuration
+# Get your free token from: https://huggingface.co/settings/tokens
+# No credit card required - 30k requests/month free!
+HUGGINGFACE_API_TOKEN=your_huggingface_token_here
+
+# OpenAI Configuration (optional - if you want to use OpenAI instead)
+# OPENAI_API_KEY=your_openai_api_key_here
+# OPENAI_MODEL=gpt-3.5-turbo
+
+# Whisper Configuration
+WHISPER_MODEL=base
+
+# INSTRUCTIONS:
+# 1. Copy this entire content
+# 2. Create a new file called .env in the backend directory
+# 3. Paste this content into the .env file
+# 4. Replace "your_huggingface_token_here" with your actual Hugging Face token
+# 5. Save the file
+# 6. Restart the backend server

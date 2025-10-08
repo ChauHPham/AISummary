@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "AI Article Summarizer",
+  "version": "1.0.0",
+  "description": "Summarize any webpage or PDF using local Ollama, Hugging Face, or OpenAI AI.",
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://localhost:5001/*",
+    "https://api-inference.huggingface.co/*",
+    "https://api.openai.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["quiz.html", "saved.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
