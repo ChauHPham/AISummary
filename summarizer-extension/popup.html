@@ -46,9 +46,13 @@
       </select>
     </div>
     
-    <button id="summarize">Summarize Current Page</button>
-    <button id="export" style="display:none; margin-left: 8px;">💾 Export as TXT</button>
-    <button id="save" style="display:none; margin-left: 8px;">📁 Save to Folder</button>
+    <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+      <button id="summarize" style="flex: 1;">Summarize Current Page</button>
+      <button id="export" style="display:none; flex: 1;">💾 Export as TXT</button>
+    </div>
+    <div style="margin-bottom: 12px;">
+      <button id="save" style="display:none; width: 100%;">📁 Save to Folder</button>
+    </div>
     
     <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee;">
       <label for="pdfFile" style="display: block; margin-bottom: 8px; font-weight: bold;">📄 Or Upload PDF:</label>
@@ -59,9 +63,9 @@
     <button id="viewSaved" style="margin-top: 12px; width: 100%;">📂 View Saved Summaries</button>
     
     <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee;">
-      <label style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
-        <input type="checkbox" id="debugMode" style="margin: 0;" />
-        🔧 Debug Mode (shows detailed logs in console)
+      <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; width: 100%;">
+        <input type="checkbox" id="debugMode" style="margin: 0; flex-shrink: 0;" />
+        <span style="flex: 1;">🔧 Debug Mode (shows detailed logs in console)</span>
       </label>
     </div>
     

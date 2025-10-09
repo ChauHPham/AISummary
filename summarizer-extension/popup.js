@@ -24,6 +24,13 @@ function debugLog(message, data = null) {
   }
 }
 
+// Test debug mode functionality
+function testDebugMode() {
+  debugLog("Debug mode test - this should only appear when debug mode is enabled");
+  debugLog("Test with data", { test: "data", timestamp: new Date().toISOString() });
+  console.log("ℹ️ [INFO] This message always appears (debug mode test)");
+}
+
 document.getElementById("summarize").addEventListener("click", async () => {
   const backend = document.getElementById("backend").value || "http://localhost:5001";
   const style = document.getElementById("style").value;
@@ -190,6 +197,7 @@ document.getElementById("save").addEventListener("click", async (e) => {
 // View saved summaries
 document.getElementById("viewSaved").addEventListener("click", (e) => {
   e.preventDefault(); // Prevent popup from closing
+  debugLog("Opening saved summaries in new tab");
   chrome.tabs.create({ url: chrome.runtime.getURL("saved.html") });
 });
 
@@ -204,6 +212,20 @@ document.getElementById("aiProvider").addEventListener("change", (e) => {
   };
   
   tipElement.textContent = tips[provider] || tips.local;
+});
+
+// Debug mode toggle listener
+document.getElementById("debugMode").addEventListener("change", (e) => {
+  const isEnabled = e.target.checked;
+  console.log(`🔧 Debug mode ${isEnabled ? 'ENABLED' : 'DISABLED'}`);
+  
+  if (isEnabled) {
+    console.log("🔧 Debug mode is now active! Detailed logs will appear below.");
+    console.log("🔧 Try using the extension features to see debug information.");
+    testDebugMode();
+  } else {
+    console.log("🔧 Debug mode disabled. Only essential logs will appear.");
+  }
 });
 
 // PDF Summarization
