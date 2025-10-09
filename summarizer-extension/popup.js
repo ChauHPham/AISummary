@@ -37,10 +37,9 @@ document.getElementById("summarize").addEventListener("click", async () => {
       currentSummary = data.summary;
       output.textContent = data.summary;
       
-      // Show export, save, and quiz buttons
+      // Show export and save buttons
       document.getElementById("export").style.display = "inline-block";
       document.getElementById("save").style.display = "inline-block";
-      document.getElementById("generateQuiz").style.display = "inline-block";
     } else {
       output.textContent = "Error: " + JSON.stringify(data);
     }
@@ -201,10 +200,9 @@ document.getElementById("summarizePdf").addEventListener("click", async (e) => {
       
       output.textContent = data.summary;
       
-      // Show export, save, and quiz buttons
+      // Show export and save buttons
       document.getElementById("export").style.display = "inline-block";
       document.getElementById("save").style.display = "inline-block";
-      document.getElementById("generateQuiz").style.display = "inline-block";
       
       // Show success message
       const originalText = output.textContent;
@@ -222,73 +220,3 @@ document.getElementById("summarizePdf").addEventListener("click", async (e) => {
   }
 });
 
-// Quiz Generation
-document.getElementById("generateQuiz").addEventListener("click", async (e) => {
-  e.preventDefault(); // Prevent popup from closing
-  
-  if (!currentSummary) {
-    document.getElementById("output").textContent = "Please generate a summary first before creating a quiz.";
-    return;
-  }
-  
-  const backend = document.getElementById("backend").value || "http://localhost:5001";
-  const aiProvider = document.getElementById("aiProvider").value;
-  
-  // Show quiz options dialog
-  const quizType = prompt("Choose quiz type:\n1. True/False only\n2. Multiple Choice only\n3. Mixed (both types)\n\nEnter 1, 2, or 3:", "3");
-  
-  if (!quizType || !["1", "2", "3"].includes(quizType)) {
-    return;
-  }
-  
-  const numQuestions = prompt("How many questions? (3-10):", "5");
-  if (!numQuestions || isNaN(numQuestions) || numQuestions < 3 || numQuestions > 10) {
-    return;
-  }
-  
-  const quizTypeMap = {
-    "1": "true_false",
-    "2": "multiple_choice", 
-    "3": "mixed"
-  };
-  
-  const output = document.getElementById("output");
-  output.textContent = `Generating ${numQuestions} ${quizTypeMap[quizType]} questions with ${aiProvider}...`;
-  
-  try {
-    const res = await fetch(`${backend}/generate-quiz`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ 
-        text: currentSummary, 
-        quiz_type: quizTypeMap[quizType], 
-        num_questions: parseInt(numQuestions),
-        ai_provider: aiProvider
-      })
-    });
-    
-    const data = await res.json();
-    
-    if (data.quiz) {
-      // Store quiz data for the quiz page
-      await chrome.storage.local.set({ 
-        currentQuiz: {
-          quiz: data.quiz,
-          quizType: data.quiz_type,
-          numQuestions: data.num_questions,
-          pageTitle: currentPageTitle,
-          pageUrl: currentPageUrl,
-          date: new Date().toISOString()
-        }
-      });
-      
-      // Open quiz page
-      chrome.tabs.create({ url: chrome.runtime.getURL("quiz.html") });
-      output.textContent = "✅ Quiz generated! Opening quiz page...";
-    } else {
-      output.textContent = "Error: " + JSON.stringify(data);
-    }
-  } catch (e) {
-    output.textContent = "Quiz generation failed: " + e.message;
-  }
-});

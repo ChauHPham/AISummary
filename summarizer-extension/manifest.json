@@ -31,7 +31,7 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["quiz.html", "saved.html"],
+      "resources": ["saved.html"],
       "matches": ["<all_urls>"]
     }
   ]
