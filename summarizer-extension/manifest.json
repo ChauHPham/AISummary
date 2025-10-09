@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "AI Article Summarizer",
+  "name": "TLDR (AI Summarizer)",
   "version": "1.0.0",
-  "description": "Summarize any webpage or PDF using local Ollama, Hugging Face, or OpenAI AI.",
+  "description": "Summarize any webpage or PDF using local Ollama or Hugging Face AI.",
   "icons": {
     "16": "icon-16.png",
     "32": "icon-32.png",

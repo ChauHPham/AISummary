@@ -9,11 +9,20 @@
       pre { white-space: pre-wrap; max-height: 340px; overflow: auto; background: #fafafa; padding: 8px; border-radius: 8px; }
       .row { display:flex; gap:8px; align-items:center; margin-bottom:10px; }
       input, select { flex:1; padding:6px 8px; border:1px solid #ddd; border-radius:8px; }
+      input[type="file"] { 
+        width: 100%; 
+        padding: 6px 8px; 
+        border: 1px solid #ddd; 
+        border-radius: 8px; 
+        box-sizing: border-box;
+        margin: 0;
+        display: block;
+      }
       small { color:#666; }
     </style>
   </head>
   <body>
-    <h3>AI Summarizer</h3>
+    <h3>TLDR (AI Summarizer)</h3>
     <div class="row">
       <label for="backend">Backend:</label>
       <input id="backend" value="http://localhost:5001" />
