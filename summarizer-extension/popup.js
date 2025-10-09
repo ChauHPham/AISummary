@@ -197,8 +197,28 @@ document.getElementById("save").addEventListener("click", async (e) => {
 // View saved summaries
 document.getElementById("viewSaved").addEventListener("click", (e) => {
   e.preventDefault(); // Prevent popup from closing
+  e.stopPropagation(); // Stop event bubbling
+  
   debugLog("Opening saved summaries in new tab");
-  chrome.tabs.create({ url: chrome.runtime.getURL("saved.html") });
+  
+  // Show feedback to user
+  const output = document.getElementById("output");
+  const originalText = output.textContent;
+  output.textContent = "📂 Opening saved summaries in new tab...";
+  
+  // Create a temporary link element to open in new tab without closing popup
+  const link = document.createElement('a');
+  link.href = chrome.runtime.getURL("saved.html");
+  link.target = '_blank';
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  
+  // Reset output after a short delay
+  setTimeout(() => {
+    output.textContent = originalText;
+  }, 1000);
 });
 
 // Update tip based on AI provider selection
