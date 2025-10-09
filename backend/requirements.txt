@@ -1,7 +1,5 @@
 flask
 flask-cors
 python-dotenv
-whisper
-torch
 requests
 PyPDF2

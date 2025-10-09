@@ -3,16 +3,12 @@ from flask_cors import CORS
 from dotenv import load_dotenv
 import os
 import requests
-import tempfile
+# tempfile removed - not needed without transcription
 import logging
 import time
 from datetime import datetime
 
-# --- Optional local transcription ---
-try:
-    import whisper
-except Exception:
-    whisper = None
+# Whisper removed - not needed for text/PDF summarization
 
 # --- PDF processing ---
 try:
@@ -56,22 +52,12 @@ CORS(app)
 # Config - Hybrid AI (Local + Online)
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "phi3:mini")
-WHISPER_MODEL = os.getenv("WHISPER_MODEL", "base")  # tiny/base/small/medium/large
 
 # Online AI Config
 HUGGINGFACE_TOKEN = os.getenv("HUGGINGFACE_API_TOKEN")
 HUGGINGFACE_MODEL = os.getenv("HUGGINGFACE_MODEL", "facebook/bart-large-cnn")
 
-# Lazy init
-_whisper_model = None
-
-def get_whisper_model():
-    global _whisper_model
-    if _whisper_model is None:
-        if whisper is None:
-            raise RuntimeError("whisper package not installed. Install it to use transcription.")
-        _whisper_model = whisper.load_model(WHISPER_MODEL)
-    return _whisper_model
+# Whisper functions removed - not needed for text/PDF summarization
 
 def summarize_with_ollama(prompt):
     """Summarize using local Ollama"""
@@ -313,7 +299,6 @@ def health():
                 "available": bool(HUGGINGFACE_TOKEN)
             }
         },
-        "whisper": WHISPER_MODEL,
         "pdf_support": PyPDF2 is not None
     })
 
@@ -371,43 +356,7 @@ def summarize():
         logger.error(f"Text summarization failed - Duration: {total_duration:.2f}s, Error: {str(e)}")
         return jsonify({"error": f"AI request failed: {str(e)}"}), 500
 
-@app.route("/transcribe", methods=["POST"])
-def transcribe():
-    start_time = time.time()
-    
-    if "file" not in request.files:
-        logger.warning("Transcribe request without file")
-        return jsonify({"error": "No file uploaded under field 'file'"}), 400
-
-    f = request.files["file"]
-    logger.info(f"Starting audio transcription - Filename: {f.filename}")
-    
-    # Save to temp and pass to whisper
-    with tempfile.NamedTemporaryFile(delete=False, suffix=".webm") as tmp:
-        f.save(tmp.name)
-        tmp_path = tmp.name
-
-    try:
-        model = get_whisper_model()
-        transcription_start = time.time()
-        result = model.transcribe(tmp_path)
-        transcription_duration = time.time() - transcription_start
-        
-        transcribed_text = result.get("text", "")
-        total_duration = time.time() - start_time
-        
-        logger.info(f"Audio transcription completed - Duration: {total_duration:.2f}s (Whisper: {transcription_duration:.2f}s), Text length: {len(transcribed_text)} chars")
-        return jsonify({"text": transcribed_text})
-        
-    except Exception as e:
-        total_duration = time.time() - start_time
-        logger.error(f"Audio transcription failed - Duration: {total_duration:.2f}s, Error: {str(e)}")
-        return jsonify({"error": f"Transcription failed: {str(e)}"}), 500
-    finally:
-        try:
-            os.remove(tmp_path)
-        except Exception:
-            pass
+# Transcription endpoint removed - not needed for text/PDF summarization
 
 
 if __name__ == "__main__":
@@ -421,7 +370,6 @@ if __name__ == "__main__":
     logger.info(f"Ollama Model: {OLLAMA_MODEL}")
     logger.info(f"Hugging Face Model: {HUGGINGFACE_MODEL}")
     logger.info(f"Hugging Face Available: {bool(HUGGINGFACE_TOKEN)}")
-    logger.info(f"Whisper Model: {WHISPER_MODEL}")
     logger.info(f"PDF Support: {PyPDF2 is not None}")
     logger.info("=" * 50)
     
