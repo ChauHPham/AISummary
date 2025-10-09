@@ -1,4 +1,4 @@
-# AI Tools (Summarizer)
+# TLDR (AI Summarizer)
 
 This bundle includes:
 - **backend/** Flask server with both **cloud (Hugging Face)** and **local (Ollama)** summarization
