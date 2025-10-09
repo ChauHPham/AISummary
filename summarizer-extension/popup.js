@@ -12,6 +12,18 @@ let currentSummary = "";
 let currentPageTitle = "";
 let currentPageUrl = "";
 
+// Debug mode helper function
+function debugLog(message, data = null) {
+  const debugMode = document.getElementById("debugMode").checked;
+  if (debugMode) {
+    if (data) {
+      console.log(`🔧 [DEBUG] ${message}`, data);
+    } else {
+      console.log(`🔧 [DEBUG] ${message}`);
+    }
+  }
+}
+
 document.getElementById("summarize").addEventListener("click", async () => {
   const backend = document.getElementById("backend").value || "http://localhost:5001";
   const style = document.getElementById("style").value;
@@ -23,16 +35,31 @@ document.getElementById("summarize").addEventListener("click", async () => {
   currentPageTitle = tab.title;
   currentPageUrl = tab.url;
 
+  // Debug logging
+  debugLog("Starting summarization", {
+    backend: backend,
+    aiProvider: aiProvider,
+    style: style,
+    pageTitle: tab.title,
+    pageUrl: tab.url,
+    textLength: text.length,
+    textPreview: text.substring(0, 200) + "..."
+  });
+
   const output = document.getElementById("output");
   output.textContent = `Summarizing with ${aiProvider}...`;
 
   try {
+    const startTime = Date.now();
     const res = await fetch(`${backend}/summarize`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text, style, ai_provider: aiProvider })
     });
+    
+    const duration = Date.now() - startTime;
     const data = await res.json();
+    
     if (data.summary) {
       currentSummary = data.summary;
       output.textContent = data.summary;
@@ -40,11 +67,34 @@ document.getElementById("summarize").addEventListener("click", async () => {
       // Show export and save buttons
       document.getElementById("export").style.display = "inline-block";
       document.getElementById("save").style.display = "inline-block";
+      
+      // Log success for debugging
+      console.log(`✅ Summarization successful - Duration: ${duration}ms, Provider: ${aiProvider}, Style: ${style}, Text length: ${text.length} chars, Summary length: ${data.summary.length} chars`);
     } else {
-      output.textContent = "Error: " + JSON.stringify(data);
+      const errorMsg = `❌ Server Error (${res.status}): ${data.error || 'Unknown error'}`;
+      output.textContent = errorMsg;
+      console.error("Server error details:", {
+        status: res.status,
+        statusText: res.statusText,
+        data: data,
+        duration: duration + "ms",
+        backend: backend,
+        aiProvider: aiProvider,
+        style: style,
+        textLength: text.length
+      });
     }
   } catch (e) {
-    output.textContent = "Request failed: " + e.message;
+    const errorMsg = `❌ Connection Error: ${e.message}`;
+    output.textContent = errorMsg;
+    console.error("Connection error details:", {
+      error: e.message,
+      backend: backend,
+      aiProvider: aiProvider,
+      style: style,
+      textLength: text.length,
+      stack: e.stack
+    });
   }
 });
 
@@ -181,6 +231,7 @@ document.getElementById("summarizePdf").addEventListener("click", async (e) => {
   output.textContent = `Processing PDF "${file.name}" with ${aiProvider}...`;
   
   try {
+    const startTime = Date.now();
     const formData = new FormData();
     formData.append("file", file);
     formData.append("ai_provider", aiProvider);
@@ -191,6 +242,7 @@ document.getElementById("summarizePdf").addEventListener("click", async (e) => {
       body: formData
     });
     
+    const duration = Date.now() - startTime;
     const data = await res.json();
     
     if (data.summary) {
@@ -208,15 +260,40 @@ document.getElementById("summarizePdf").addEventListener("click", async (e) => {
       const originalText = output.textContent;
       output.textContent = `✅ PDF processed successfully! (${data.text_length} characters)\n\n${originalText}`;
       
+      // Log success for debugging
+      console.log(`✅ PDF summarization successful - Duration: ${duration}ms, File: ${file.name}, Provider: ${aiProvider}, Style: ${style}, Text length: ${data.text_length} chars, Summary length: ${data.summary.length} chars`);
+      
       setTimeout(() => {
         output.textContent = originalText;
       }, 3000);
       
     } else {
-      output.textContent = "Error: " + JSON.stringify(data);
+      const errorMsg = `❌ PDF Processing Error (${res.status}): ${data.error || 'Unknown error'}`;
+      output.textContent = errorMsg;
+      console.error("PDF processing error details:", {
+        status: res.status,
+        statusText: res.statusText,
+        data: data,
+        duration: duration + "ms",
+        backend: backend,
+        aiProvider: aiProvider,
+        style: style,
+        filename: file.name,
+        fileSize: file.size
+      });
     }
   } catch (e) {
-    output.textContent = "PDF processing failed: " + e.message;
+    const errorMsg = `❌ PDF Upload Error: ${e.message}`;
+    output.textContent = errorMsg;
+    console.error("PDF upload error details:", {
+      error: e.message,
+      backend: backend,
+      aiProvider: aiProvider,
+      style: style,
+      filename: file.name,
+      fileSize: file.size,
+      stack: e.stack
+    });
   }
 });
 
