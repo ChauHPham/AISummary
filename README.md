@@ -1,5 +1,8 @@
 # TLDR (AI Summarizer)
 
+<img width="768" height="1202" alt="TLDR" src="https://github.com/user-attachments/assets/c8049f9b-161a-49cf-9e50-13909ad90e0d" />
+
+
 This bundle includes:
 - **backend/** Flask server with both **cloud (Hugging Face)** and **local (Ollama)** summarization
 - **summarizer-extension/** Chrome extension to summarize any page
@@ -18,11 +21,11 @@ source .venv/bin/activate
 python app.py
 ```
 
-The server runs at http://localhost:5000
+The server runs at http://localhost:5001
 
 Health check:
 ```bash
-curl http://localhost:5000/health
+curl http://localhost:5001/health
 ```
 
 ### 2) Chrome Extension
