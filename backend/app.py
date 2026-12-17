@@ -361,6 +361,7 @@ def summarize():
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "5000"))
+    debug_mode = os.getenv("FLASK_DEBUG", "false").strip().lower() in ("1", "true", "yes", "on")
     
     logger.info("=" * 50)
     logger.info("🤖 AI Summarizer Backend Starting")
@@ -371,6 +372,7 @@ if __name__ == "__main__":
     logger.info(f"Hugging Face Model: {HUGGINGFACE_MODEL}")
     logger.info(f"Hugging Face Available: {bool(HUGGINGFACE_TOKEN)}")
     logger.info(f"PDF Support: {PyPDF2 is not None}")
+    logger.info(f"Debug Mode: {debug_mode}")
     logger.info("=" * 50)
     
-    app.run(host="0.0.0.0", port=port, debug=True)
+    app.run(host="0.0.0.0", port=port, debug=debug_mode)
