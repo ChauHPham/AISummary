@@ -354,7 +354,7 @@ def summarize():
     except Exception as e:
         total_duration = time.time() - start_time
         logger.error(f"Text summarization failed - Duration: {total_duration:.2f}s, Error: {str(e)}")
-        return jsonify({"error": f"AI request failed: {str(e)}"}), 500
+        return jsonify({"error": "AI request failed"}), 500
 
 # Transcription endpoint removed - not needed for text/PDF summarization
 
