@@ -282,7 +282,7 @@ def summarize_pdf():
     except Exception as e:
         total_duration = time.time() - start_time
         logger.error(f"PDF summarization failed - File: {file.filename}, Duration: {total_duration:.2f}s, Error: {str(e)}")
-        return jsonify({"error": f"PDF processing failed: {str(e)}"}), 500
+        return jsonify({"error": "PDF processing failed due to an internal error"}), 500
 
 @app.route("/health", methods=["GET"])
 def health():
